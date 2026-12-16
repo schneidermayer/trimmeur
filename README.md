@@ -50,13 +50,9 @@ The app menu displays the bundle version in the quit item, for example `Quit Tri
 
 Production builds use the Release configuration, build universal binaries by default, Developer ID sign the app, notarize it, staple the app, and produce a zip archive.
 
-One-time notary profile setup:
+Before your first production build, use `xcrun notarytool store-credentials` to save your notarization credentials in Keychain. Set `NOTARY_PROFILE` to the profile name you chose and `CODESIGN_IDENTITY` to your Developer ID Application signing identity.
 
-```bash
-xcrun notarytool store-credentials "emoji-picker-macos-notary" --apple-id "birthy@gmx.at" --team-id "AW7ZNT442J"
-```
-
-Apple Developer Program agreements for the signing team must be current; `scripts/build.sh prod` validates notary access before building.
+Keep your Apple Developer Program agreements current. The build script checks notarization access before building.
 
 Run a signed and notarized production build:
 
@@ -64,12 +60,9 @@ Run a signed and notarized production build:
 VERSION=1.0 ./scripts/build.sh prod
 ```
 
-Useful overrides:
+Other build options:
 
 - `BUNDLE_ID=com.example.trimmeur`
-- `TEAM_ID=...`
-- `CODESIGN_IDENTITY="Developer ID Application: ..."`
-- `NOTARY_PROFILE=...`
 - `BUILD_ARCHS="arm64 x86_64"`
 
 Artifacts:
